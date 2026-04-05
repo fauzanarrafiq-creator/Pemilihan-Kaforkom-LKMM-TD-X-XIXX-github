@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pemilihan Calon Kaforkom — LKMM TD X-XXIX</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap"
+    rel="stylesheet"
+  >
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Inline flicker keyframe (class-based, dibutuhkan JS) -->
+  <style>
+    @keyframes flicker {
+      0%,100% { opacity:1; }
+      48%     { opacity:1; }
+      50%     { opacity:0.55; }
+      52%     { opacity:1; }
+      80%     { opacity:0.82; }
+    }
+    .flicker { animation: flicker 0.10s linear; }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ BACKGROUND ══════════ -->
+<div class="bg" aria-hidden="true">
+  <div class="bg-img"></div>
+  <div class="bg-overlay"></div>
+  <div class="bg-vignette"></div>
+</div>
+
+<!-- Corner ornaments -->
+<div class="ornament tl" aria-hidden="true"></div>
+<div class="ornament tr" aria-hidden="true"></div>
+<div class="ornament bl" aria-hidden="true"></div>
+<div class="ornament br" aria-hidden="true"></div>
+
+<!-- Partikel (page 3) -->
+<div id="particles" aria-hidden="true"></div>
+
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — INPUT NAMA PESERTA
+     ════════════════════════════════════════ -->
+<section class="page active" id="page1">
+
+  <!-- Header -->
+  <h1 class="title">Pemilihan Calon Kaforkom</h1>
+  <div class="line mt8"></div>
+  <p class="subtitle mt8">LKMM TD X–XXIX</p>
+  <div class="line-sm"></div>
+
+  <!-- Card -->
+  <div class="card mt20">
+
+    <!-- Input nama -->
+    <p class="label">Masukkan nama kalian</p>
+    <div class="input-row">
+      <input
+        type="text"
+        id="inp-nama"
+        placeholder="Ketik nama lalu Enter atau klik ＋"
+        autocomplete="off"
+      >
+      <button class="btn-add" onclick="tambahNama()" title="Tambah">＋</button>
+    </div>
+
+    <!-- Daftar nama -->
+    <p class="label">List nama yang telah dimasukkan</p>
+    <div class="count-badge"><span id="badge">0</span> peserta terdaftar</div>
+    <div class="list-wrap">
+      <ul class="name-list" id="name-list"></ul>
+    </div>
+
+    <!-- Tombol mulai -->
+    <button class="btn-start" id="btn-start" onclick="mulai()" disabled>
+      Start!
+    </button>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — ROULETTE
+     ════════════════════════════════════════ -->
+<section class="page" id="page2">
+
+  <!-- Header -->
+  <h1 class="title">Pemilihan Calon Kaforkom</h1>
+  <div class="line mt8"></div>
+  <p class="subtitle mt8">LKMM TD X–XXIX</p>
+  <div class="line-sm"></div>
+
+  <!-- Roulette -->
+  <div class="roulette-wrap mt20">
+
+    <p class="label mb10">✦ &nbsp;Random Pick sedang dilakukan&nbsp; ✦</p>
+
+    <div class="stage">
+      <div class="scan" id="scan" aria-hidden="true"></div>
+      <span id="spin-name" aria-live="polite" aria-label="Nama yang sedang dipilih">—</span>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     PAGE 3 — HASIL
+     ════════════════════════════════════════ -->
+<section class="page" id="page3">
+
+  <p class="label mb6">✦ &nbsp;Calon Kaforkom Terpilih&nbsp; ✦</p>
+  <div class="line mb10"></div>
+
+  <p class="result-winner" id="nama-terpilih">AKMAL</p>
+
+  <div class="line mt14"></div>
+  <p class="subtitle mt8">LKMM TD X–XXIX</p>
+
+  <button class="btn-ulang" onclick="resetSemua()">↩ &nbsp;Mulai Ulang</button>
+
+</section>
+
+
+<script src="main.js"></script>
+</body>
+</html>

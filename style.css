@@ -1,0 +1,408 @@
+/* =====================================================
+   Pemilihan Calon Kaforkom — LKMM TD X-XXIX
+   style.css
+   ===================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap');
+
+/* ── Variables ─────────────────────────────────────── */
+:root {
+  --gold:        #c9a84c;
+  --gold-light:  #e8c97a;
+  --gold-dim:    #8a6b22;
+  --gold-pale:   #f5d98a;
+  --cream:       #f5ead8;
+  --dark:        #060402;
+  --card-bg:     rgba(4, 3, 1, 0.82);
+  --border:      rgba(201, 168, 76, 0.30);
+}
+
+/* ── Reset ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Playfair Display', Georgia, serif;
+  color: var(--cream);
+  background: #000;
+}
+
+/* =====================================================
+   BACKGROUND
+   ===================================================== */
+.bg {
+  position: fixed; inset: 0; z-index: 0;
+}
+.bg-img {
+  position: absolute; inset: 0;
+  background: url('background.jpg') center / cover no-repeat;
+}
+/* dark overlay so text stays readable */
+.bg-overlay {
+  position: absolute; inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+}
+/* vignette — darkest at edges */
+.bg-vignette {
+  position: absolute; inset: 0;
+  background: radial-gradient(
+    ellipse 75% 65% at 50% 50%,
+    transparent 20%,
+    rgba(0,0,0,0.50) 65%,
+    rgba(0,0,0,0.85) 100%
+  );
+}
+
+/* =====================================================
+   CORNER ORNAMENTS
+   ===================================================== */
+.ornament {
+  position: fixed; z-index: 2;
+  width: 40px; height: 40px;
+  border-color: rgba(201, 168, 76, 0.35);
+  border-style: solid;
+  pointer-events: none;
+}
+.ornament.tl { top:16px; left:16px;   border-width: 1px 0 0 1px; }
+.ornament.tr { top:16px; right:16px;  border-width: 1px 1px 0 0; }
+.ornament.bl { bottom:16px; left:16px;  border-width: 0 0 1px 1px; }
+.ornament.br { bottom:16px; right:16px; border-width: 0 1px 1px 0; }
+
+/* =====================================================
+   PAGES — shared
+   ===================================================== */
+.page {
+  position: fixed; inset: 0; z-index: 3;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 32px 18px;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.70s ease;
+}
+.page.active { opacity: 1; pointer-events: all; }
+
+/* =====================================================
+   TYPOGRAPHY
+   ===================================================== */
+/* Baskerville title */
+.title {
+  font-family: 'Baskerville', 'Libre Baskerville', 'Times New Roman', serif;
+  font-size: clamp(1.5rem, 4.2vw, 2.55rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-align: center;
+  line-height: 1.2;
+  text-shadow:
+    0 0 55px rgba(201,168,76,0.55),
+    0 2px 16px rgba(0,0,0,0.95);
+}
+
+/* Playfair Display subtitle */
+.subtitle {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(0.75rem, 1.8vw, 0.98rem);
+  font-style: italic;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  text-align: center;
+}
+
+.label {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.70rem;
+  font-style: italic;
+  letter-spacing: 0.30em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+/* =====================================================
+   DECORATIVE LINES
+   ===================================================== */
+.line {
+  width: 155px; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 0 auto;
+}
+.line-sm {
+  width: 44px; height: 1px;
+  background: var(--gold-dim);
+  margin: 4px auto;
+}
+
+/* spacing helpers */
+.mt4  { margin-top: 4px; }
+.mt8  { margin-top: 8px; }
+.mt14 { margin-top: 14px; }
+.mt20 { margin-top: 20px; }
+.mb6  { margin-bottom: 6px; }
+.mb10 { margin-bottom: 10px; }
+
+/* =====================================================
+   PAGE 1 — CARD
+   ===================================================== */
+.card {
+  width: 100%; max-width: 490px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 24px 28px 26px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 16px 70px rgba(0,0,0,0.72),
+    inset 0 1px 0 rgba(201,168,76,0.10);
+}
+
+/* input row */
+.input-row {
+  display: flex; gap: 8px;
+  margin-bottom: 14px;
+}
+.input-row input {
+  flex: 1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(201,168,76,0.26);
+  border-radius: 3px;
+  padding: 9px 12px;
+  color: var(--cream);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.87rem;
+  letter-spacing: 0.05em;
+  outline: none;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.input-row input::placeholder { color: rgba(245,234,216,0.26); }
+.input-row input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(201,168,76,0.18);
+}
+
+.btn-add {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+  font-size: 1.2rem; line-height: 1;
+  padding: 0 14px;
+  border-radius: 3px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.20s, border-color 0.20s;
+}
+.btn-add:hover {
+  background: rgba(201,168,76,0.11);
+  border-color: var(--gold);
+}
+
+/* count badge */
+.count-badge {
+  font-size: 0.67rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  text-align: right;
+  margin-bottom: 3px;
+  font-style: italic;
+}
+
+/* name list scroll */
+.list-wrap {
+  max-height: 160px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-dim) transparent;
+}
+.list-wrap::-webkit-scrollbar { width: 3px; }
+.list-wrap::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 4px; }
+
+ul.name-list { list-style: none; }
+ul.name-list li {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(201,168,76,0.07);
+  font-size: 0.84rem;
+  letter-spacing: 0.05em;
+  color: rgba(245,234,216,0.88);
+  animation: slideIn 0.26s ease;
+}
+ul.name-list li:last-child { border-bottom: none; }
+ul.name-list .num {
+  color: var(--gold-dim); font-size: 0.70rem;
+  margin-right: 8px; min-width: 16px; font-style: italic;
+}
+ul.name-list .del {
+  background: none; border: none;
+  cursor: pointer;
+  color: rgba(201,168,76,0.28);
+  font-size: 0.80rem;
+  padding: 2px 4px;
+  transition: color 0.18s;
+}
+ul.name-list .del:hover { color: #c0392b; }
+
+.empty-msg {
+  text-align: center;
+  color: rgba(245,234,216,0.20);
+  font-style: italic;
+  font-size: 0.77rem;
+  padding: 12px 0;
+  letter-spacing: 0.10em;
+}
+
+/* START button */
+.btn-start {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, #7a560f 0%, #c9a84c 48%, #7a560f 100%);
+  border: none; border-radius: 3px;
+  color: #0e0800;
+  font-family: 'Baskerville', 'Libre Baskerville', serif;
+  font-size: 0.95rem; font-weight: 700;
+  letter-spacing: 0.42em; text-transform: uppercase;
+  cursor: pointer; overflow: hidden; position: relative;
+  transition: transform 0.18s, box-shadow 0.18s, opacity 0.25s;
+  box-shadow: 0 4px 24px rgba(201,168,76,0.30);
+}
+.btn-start:disabled { opacity: 0.28; cursor: not-allowed; }
+.btn-start:not(:disabled):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 32px rgba(201,168,76,0.46);
+}
+.btn-start::after {
+  content: '';
+  position: absolute; top: 0; left: -100%;
+  width: 50%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.24), transparent);
+  transition: left 0.52s;
+}
+.btn-start:not(:disabled):hover::after { left: 160%; }
+
+/* =====================================================
+   PAGE 2 — ROULETTE
+   ===================================================== */
+.roulette-wrap {
+  width: 100%; max-width: 460px;
+  text-align: center;
+}
+
+/* spinning names stage */
+.stage {
+  background: rgba(4,3,1,0.86);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 38px 24px;
+  position: relative;
+  min-height: 150px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 0 80px rgba(201,168,76,0.07), inset 0 1px 0 rgba(201,168,76,0.09);
+}
+/* fade top/bottom inside stage */
+.stage::before, .stage::after {
+  content: ''; position: absolute; left: 0; right: 0; height: 40px; z-index: 2;
+  pointer-events: none;
+}
+.stage::before { top:0;    background: linear-gradient(to bottom, rgba(4,3,1,0.92), transparent); }
+.stage::after  { bottom:0; background: linear-gradient(to top,   rgba(4,3,1,0.92), transparent); }
+
+#spin-name {
+  font-family: 'Baskerville', 'Libre Baskerville', 'Times New Roman', serif;
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-shadow: 0 0 36px rgba(201,168,76,0.60);
+  position: relative; z-index: 3;
+  user-select: none;
+  transition: none;
+}
+
+/* golden scan line */
+.scan {
+  position: absolute; top: 50%; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.55), transparent);
+  transform: translateY(-50%);
+  z-index: 1; opacity: 0;
+}
+
+/* =====================================================
+   PAGE 3 — RESULT
+   ===================================================== */
+.result-winner {
+  font-family: 'Baskerville', 'Libre Baskerville', 'Times New Roman', serif;
+  font-size: clamp(3.5rem, 12vw, 7rem);
+  font-weight: 700;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  text-align: center;
+  text-shadow:
+    0 0 80px rgba(201,168,76,0.80),
+    0 0 150px rgba(201,168,76,0.35),
+    0 4px 24px rgba(0,0,0,0.95);
+  animation: glow 2.5s ease-in-out infinite;
+}
+
+#particles {
+  position: fixed; inset: 0;
+  pointer-events: none; overflow: hidden; z-index: 2;
+}
+.p {
+  position: absolute; border-radius: 50%;
+  animation: rise var(--d) ease-out var(--delay) forwards;
+}
+
+.btn-ulang {
+  margin-top: 28px;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.28);
+  color: var(--gold-dim);
+  font-family: 'Playfair Display', serif;
+  font-size: 0.70rem;
+  letter-spacing: 0.32em; text-transform: uppercase;
+  padding: 9px 24px; border-radius: 3px;
+  cursor: pointer;
+  transition: border-color 0.22s, color 0.22s;
+}
+.btn-ulang:hover { border-color: var(--gold); color: var(--gold); }
+
+/* =====================================================
+   KEYFRAMES
+   ===================================================== */
+@keyframes slideIn {
+  from { opacity:0; transform: translateY(5px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+@keyframes glow {
+  0%,100% {
+    text-shadow:
+      0 0 80px rgba(201,168,76,0.80),
+      0 0 150px rgba(201,168,76,0.35),
+      0 4px 24px rgba(0,0,0,0.95);
+  }
+  50% {
+    text-shadow:
+      0 0 100px rgba(201,168,76,1),
+      0 0 200px rgba(201,168,76,0.55),
+      0 4px 24px rgba(0,0,0,0.95);
+  }
+}
+@keyframes scanFlash {
+  0%  { opacity:0; }
+  15% { opacity:1; }
+  85% { opacity:1; }
+  100%{ opacity:0; }
+}
+@keyframes rise {
+  0%   { transform: translate(0,0) scale(1); opacity:1; }
+  100% { transform: translate(var(--dx),var(--dy)) scale(0); opacity:0; }
+}
